@@ -1,0 +1,13 @@
+{
+  "first": "1975-bricklin-sv-1",
+  "examples": [
+    "Bricklin",
+    "Oshawa",
+    "Amherst",
+    "Regina",
+    "Hybrid"
+  ],
+  "fps": 24,
+  "rpm": 210,
+  "spokes": 6
+}

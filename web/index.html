@@ -1,40 +1,241 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Cars built in Canada by town and decade | Maple Garage · CoolCode
+    </title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./common.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="https://coolcode.ca/"
+        ><img src="./mark.svg" width="34" height="34" alt="" />CoolCode.ca</a
+      >
+      <nav>
+        <a href="#sources">Sources &amp; method</a
+        ><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="kicker">
+          Canadian assembly &nbsp; / &nbsp; A pocket automobile museum
+        </div>
+        <h1>{{TITLE}}</h1>
+        <p>{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
+      <p id="loading" role="status">Opening the local records…</p>
+      <noscript
+        >Enable JavaScript to explore the data or follow the source links
+        below.</noscript
+      >
+      <div id="work" hidden>
+        <nav class="row">
+          <a href="#showroom">Browse the showroom</a
+          ><a href="#wheel">Experiment with a spinning wheel ↓</a>
+        </nav>
+        <div class="panel gap">
+          <div class="controls">
+            <label class="wide"
+              >Search the collection<input
+                id="q"
+                type="search"
+                placeholder="Try a badge, year or place"
+                autocomplete="off" /></label
+            ><label>Province<select id="province"></select></label
+            ><label>Assembly town<select id="town"></select></label
+            ><label>Decade<select id="decade"></select></label
+            ><button id="reset">Reset</button>
+          </div>
+          <div class="row gap" id="examples">Try</div>
+          <p id="count" role="status"></p>
+        </div>
+        <section id="showroom">
+          <h2>On the showroom floor</h2>
+          <p>
+            Each card documents one Canadian example. A model can come from
+            several plants. Check the build label on an individual car.
+          </p>
+          <div class="floor">
+            <div>
+              <label for="choices">Choose a vehicle</label
+              ><select id="choices"></select>
+              <div class="list" id="shelf" aria-label="Matching cars"></div>
+            </div>
+            <div>
+              <article id="car" class="panel"></article>
+              <label class="other"
+                >Park another car alongside<select id="compare"></select
+              ></label>
+              <article id="other" class="panel" hidden></article>
+            </div>
+          </div>
+        </section>
+        <div class="actions">
+          <button id="shareCars">Copy showroom link</button
+          ><span id="copied" role="status"></span>
+        </div>
+        <section class="panel gap" id="ledger">
+          <h2>When do these cars appear?</h2>
+          <p>
+            Bars count examples in this collection. Select a decade to narrow
+            the showroom. A gap can simply mean we have yet to document a car.
+            Museum years, model years and factory milestones share this axis.
+          </p>
+          <div id="decades"></div>
+          <button class="gap" id="csv">Download matching cars (CSV)</button>
+        </section>
+        <section id="wheel" class="gap panel" tabindex="-1">
+          <div class="kicker">
+            Garage experiment &nbsp; / &nbsp; Sampling and aliasing
+          </div>
+          <h2>Why do wheels turn backwards on film?</h2>
+          <p>
+            Press <b>Next frame</b>. Follow the gold spoke on the real wheel.
+            Now look at the camera image, where every spoke looks alike. Which
+            way would you say it moved?
+          </p>
+          <div class="row presets">
+            <button id="back">Rolling backwards</button
+            ><button id="still">Frozen wheel</button
+            ><button id="forward">Rolling forwards</button>
+          </div>
+          <div class="band gap">
+            <div class="wheels">
+              <div>
+                <strong>Actual rotation</strong
+                ><svg id="real" viewBox="0 0 210 210" aria-hidden="true"></svg
+                ><small id="actual"></small>
+              </div>
+              <div>
+                <strong>Camera frame</strong
+                ><svg id="film" viewBox="0 0 210 210" aria-hidden="true"></svg
+                ><small id="apparent"></small>
+              </div>
+            </div>
+            <div id="ruler"></div>
+            <small
+              >Each tick is one spoke spacing. The gold dot shows the distance
+              travelled in one frame.</small
+            >
+            <p id="frame"></p>
+          </div>
+          <div class="row gap">
+            <button id="step">Next frame</button
+            ><button id="play">Play slowly</button
+            ><button id="restart">Return to frame 0</button>
+          </div>
+          <p class="compact">
+            Playback shows two captured frames per second of screen time. The
+            gold dot traces one spoke between exposures. The camera holds each
+            image until the next exposure. Faint lines mark the previous frame.
+          </p>
+          <div class="knobs">
+            <label
+              >Wheel speed <output id="rpmN"></output
+              ><input type="range" min="0" max="600" id="rpm" /></label
+            ><label
+              >Camera <output id="fpsN"></output
+              ><input type="range" min="8" max="60" id="fps" /></label
+            ><label
+              >Identical spokes <output id="spokesN"></output
+              ><input type="range" min="2" max="16" id="spokes"
+            /></label>
+          </div>
+          <p id="answer" class="note" aria-live="polite"></p>
+          <p>
+            Imagine painting one spoke gold on the camera side, too. Now the
+            pattern repeats only after a full turn. The same idea explains why a
+            sampled sound can appear to have a different pitch.
+          </p>
+          <details>
+            <summary>Go further · derive the apparent speed</summary>
+            <p>
+              Take clockwise as positive. At <i>r</i> turns per second and
+              <i>f</i> frames per second, the wheel advances <i>r/f</i> turns
+              per frame. With <i>N</i> identical spokes, any whole number of
+              spoke spacings looks identical. Choosing the smallest jump gives
+              an apparent speed of <b>r − round(Nr/f) × f/N</b> turns per
+              second. At exactly half a spacing either direction fits equally
+              well.
+            </p>
+            <p id="math"></p>
+            <p>
+              The unique slowest motion agrees with the true motion when |Nr|
+              &lt; f/2. This is the Nyquist limit for the spoke repetition
+              frequency. Here the images are instantaneous, evenly spaced and
+              perfectly symmetric. Real exposures can blur, tyres have markings
+              and many speeds can fit the same pictures.
+              <a
+                id="lesson"
+                href="https://people.csail.mit.edu/fredo/comp-photo-book/12-video-01-motion-blur-and-temporal-sampling.html"
+                >Read more about temporal sampling at MIT</a
+              >.
+            </p>
+          </details>
+        </section>
+        <div class="actions">
+          <button id="share">Copy wheel experiment link</button
+          ><button id="print">Print</button
+          ><span id="shared" role="status"></span>
+        </div>
+      </div>
+      <!-- common-use-links -->
+      <section id="sources">
+        <h2>Sources and method</h2>
+        <p>
+          Each card links to its evidence. We include a vehicle when a museum or
+          manufacturer names a Canadian production location. Towns follow the
+          record, with modern names where helpful. Historical labels can
+          describe parts of the same modern city. We identify prototypes,
+          reconstructions and dated factory milestones. A missing designer or
+          original price means this card has no entry. Prices shown are nominal
+          Canadian dollars from the museum.
+        </p>
+        <p>
+          Follow the museum records for photographs. The
+          <a href="https://www.canadianautomotivemuseum.com/automotive-library"
+            >Canadian Automotive Museum library</a
+          >
+          and its
+          <a
+            href="https://static1.squarespace.com/static/56410d89e4b08c5cf2d10fd8/t/673cfbc97a11bc5cb607e265/1732049866007/Automotive%2BBrochure%2BCollection%2BFinding%2BAid.pdf"
+            >brochure finding aid (PDF)</a
+          >
+          list archival holdings by make and date. A listing does not guarantee
+          a scan or a particular model. Contact the collection about access or
+          reproduction. Artwork and photographs remain with their rights
+          holders.
+        </p>
+        <p>
+          This is a hand-selected collection. A card establishes neither a
+          complete production span nor the origin of every part.
+          <a href="./data/cars.json">Download all cards and sources</a>.
+        </p>
+        <p>
+          CoolCode counts aggregate visits. Searches and calculations run in
+          this browser. Following a source link opens that publisher’s site.
+        </p>
+        <nav class="row gap" aria-label="Related tools">
+          <a href="/carbench/">Car Bench</a
+          ><a href="/manualshelf/">Manual Shelf</a
+          ><a href="/fuelwindow/">Fuel Window</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a
+      ><a href="{{SOURCE_URL}}/tree/main/web/data">Download data</a>
+    </footer>
+  </body>
 </html>

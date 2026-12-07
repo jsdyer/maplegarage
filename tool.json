@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "maplegarage",
+  "title": "Maple Garage",
+  "description": "Which cars were built in Canada? Browse assembly towns and decades, compare documented vehicles and open the museum or factory record behind each one.",
+  "category": "places",
+  "tags": [
+    "Canada",
+    "cars",
+    "automobile",
+    "history",
+    "assembly",
+    "plants",
+    "museum",
+    "Bricklin",
+    "Oshawa",
+    "automotive",
+    "manufacturing"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/maplegarage/",
+  "source": "https://github.com/jsdyer/maplegarage",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Selected Canadian assembly examples from museum collections and dated manufacturer records. Model years and production milestones are labelled separately."
   }
 }

@@ -1,21 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import { rotation, matches, decade } from '../web/model.mjs';
+test('camera freezes, reverses, advances and admits ties', () => {
+  assert.equal(rotation(240, 24, 6).speed, 0);
+  assert.equal(rotation(210, 24, 6).speed, -30);
+  assert.equal(rotation(270, 24, 6).speed, 30);
+  assert.equal(rotation(120, 24, 6).tie, true);
+  assert.equal(rotation(0, 24, 6).angle, 0);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('camera steps differ only by full spacings', () => {
+  for (let n = 2; n <= 16; n++)
+    for (let f = 8; f <= 60; f++)
+      for (let rpm = 0; rpm <= 600; rpm += 17) {
+        const r = rotation(rpm, f, n);
+        assert(Math.abs(r.angle - r.apparent - r.skip * r.pitch) < 1e-8);
+        assert(Math.abs(r.apparent) <= r.pitch / 2 + 1e-9);
+      }
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
+test('new towns, accents and decades are searchable', () => {
+  const c = {
+    year: 2031,
+    make: 'Test',
+    model: 'Coupe',
+    town: 'Québec',
+    province: 'Quebec',
+  };
+  assert.equal(decade(c), '2030s');
+  assert(matches(c, { q: 'quebec test', era: '2030s' }));
+  assert(!matches(c, { town: 'Another' }));
 });
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
