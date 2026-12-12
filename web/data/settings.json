@@ -9,5 +9,55 @@
   ],
   "fps": 24,
   "rpm": 210,
-  "spokes": 6
+  "spokes": 6,
+  "models": {
+    "examples": [
+      [
+        448,
+        2008,
+        2025,
+        0
+      ],
+      [
+        474,
+        2012,
+        2025,
+        2
+      ],
+      [
+        467,
+        1999,
+        2025,
+        2
+      ],
+      [
+        460,
+        2000,
+        2020,
+        3
+      ]
+    ],
+    "badges": {
+      "468": "BUICK",
+      "467": "CHEVROLET",
+      "476": "DODGE",
+      "460": "FORD",
+      "474": "HONDA",
+      "515": "LEXUS",
+      "536": "PONTIAC",
+      "448": "TOYOTA",
+      "4083": "ZENN"
+    },
+    "types": {
+      "1": "Motorcycle",
+      "2": "Passenger Car",
+      "3": "Truck",
+      "5": "Bus",
+      "6": "Trailer",
+      "7": "Multipurpose Passenger Vehicle (MPV)",
+      "9": "Low Speed Vehicle (LSV)",
+      "10": "Incomplete Vehicle",
+      "13": "Off-Road Vehicle"
+    }
+  }
 }

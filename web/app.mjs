@@ -13,6 +13,7 @@ import {
   meter,
 } from './common.mjs';
 import { decade, name, matches } from './model.mjs';
+import { installModels } from './models.mjs';
 import { experiment } from './wheel.mjs';
 const unique = (a) => [...new Set(a)].sort(),
   pairs = (a) => a.map((x) => [x, x]),
@@ -103,6 +104,19 @@ async function main() {
   function show() {
     const c = rows.find((c) => c.id === picked);
     card($('car'), c);
+    if (c && c.year >= 1996) {
+      const make = Object.keys(cfg.models.badges).find(
+        id => cfg.models.badges[id] === c.make.toUpperCase(),
+      );
+      if (make) {
+        const [, a, b] = cfg.models.examples[0];
+        const target = new URLSearchParams({
+          panel: 'models', make, first: c.year, last: c.year === b ? a : b, type: 0,
+        });
+        $('car').append(link('Compare U.S. model years for ' + c.make + ' →',
+          '#' + target, 'record'));
+      }
+    }
     card($('other'), c ? get($('compare').value) : null);
     $('choices').value = picked;
     $('choices').disabled = !c;
@@ -212,6 +226,12 @@ async function main() {
   };
   draw();
   ready(state);
+  installModels(cars, cfg.models, (id) => {
+    reset('');
+    picked = id;
+    show();
+    location.hash = 'showroom';
+  });
   $('shareCars').onclick = async () => {
     const u = new URL(location.href);
     u.hash = new URLSearchParams({ ...state(), panel: 'cars' }).toString();

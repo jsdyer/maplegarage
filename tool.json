@@ -1,7 +1,7 @@
 {
   "id": "maplegarage",
   "title": "Maple Garage",
-  "description": "Which cars were built in Canada? Browse assembly towns and decades, compare documented vehicles and open the museum or factory record behind each one.",
+  "description": "Explore Canadian assembly towns and compare documented cars across decades. Switch to U.S. model years to see how a make’s lineup changed.",
   "category": "places",
   "tags": [
     "Canada",
@@ -14,7 +14,11 @@
     "Bricklin",
     "Oshawa",
     "automotive",
-    "manufacturing"
+    "manufacturing",
+    "NHTSA",
+    "vPIC",
+    "U.S. model years",
+    "car models"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/maplegarage/",
@@ -23,6 +27,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Selected Canadian assembly examples from museum collections and dated manufacturer records. Model years and production milestones are labelled separately."
+    "detail": "Canadian assembly cards cite museum and factory records. The separate U.S. comparison retrieves manufacturer-reported model lists from NHTSA vPIC on demand."
   }
 }

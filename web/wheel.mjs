@@ -191,6 +191,12 @@ export function experiment(cfg, params) {
     $('play').textContent = 'Pause';
     raf = requestAnimationFrame(loop);
   };
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#models' || location.hash.startsWith('#panel=models')) {
+      pause();
+      draw();
+    }
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       pause();

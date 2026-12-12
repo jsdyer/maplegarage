@@ -347,3 +347,108 @@ button.hbar[aria-pressed='true'] i {
     margin: 0;
   }
 }
+
+.garage-nav a {
+  padding: .55rem .75rem;
+  border-radius: .45rem;
+  font-weight: 700;
+}
+.garage-nav a[aria-current] {
+  color: var(--paper);
+  background: var(--nav);
+  text-decoration: none;
+}
+#modelDesk .grow {
+  min-width: 0;
+  flex-basis: 14rem;
+}
+#modelDesk .grow input {
+  width: 100%;
+}
+.modelInputs > label:nth-child(-n+2) {
+  flex: 3 1 14rem;
+}
+.modelInputs > label:nth-child(n+3) {
+  flex: 1 1 6rem;
+}
+#buckets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+#buckets button {
+  text-align: left;
+  padding: .65rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+#buckets strong {
+  font-size: 1.7rem;
+}
+#buckets .track {
+  width: 100%;
+  display: block;
+}
+#buckets [aria-pressed=true] {
+  color: white;
+  background: var(--nav);
+}
+#buckets [aria-pressed=true] i {
+  background: var(--bright);
+}
+.modelsScroll {
+  max-height: 50vh;
+  overflow: auto;
+}
+.modelsScroll table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.modelsScroll th, .modelsScroll td {
+  border-bottom: 1px solid var(--line);
+  padding: .45rem;
+  text-align: left;
+}
+.modelsScroll th:first-child {
+  width: 23%;
+}
+.modelsScroll thead th {
+  background: var(--nav);
+  color: white;
+  position: sticky;
+  top: 0;
+}
+@media (max-width: 480px) {
+  #buckets button {
+    font-size: .88rem;
+    padding: .45rem;
+  }
+  .modelsScroll th, .modelsScroll td {
+    font-size: .9rem;
+    padding: .35rem;
+  }
+  .modelInputs > button {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .garage-nav {
+    gap: .25rem;
+  }
+  .garage-nav a {
+    font-size: .88rem;
+    padding: .5rem .36rem;
+  }
+  #modelExamples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .45rem;
+  }
+  #modelExamples button {
+    font-size: .875rem;
+    padding: .4rem;
+  }
+}

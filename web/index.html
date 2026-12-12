@@ -41,10 +41,64 @@
         below.</noscript
       >
       <div id="work" hidden>
-        <nav class="row">
-          <a href="#showroom">Browse the showroom</a
-          ><a href="#wheel">Experiment with a spinning wheel ↓</a>
+        <nav class="row garage-nav" aria-label="Garage views">
+          <a id="canadaTab" href="#canada" aria-current="page">Canadian showroom</a>
+          <a id="modelsTab" href="#models">U.S. model years</a>
+          <a href="#wheel">Wheel experiment ↓</a>
         </nav>
+        <section id="modelDesk" hidden aria-label="U.S. model years">
+          <div class="panel gap">
+            <div class="kicker">U.S. manufacturer reports · NHTSA vPIC</div>
+            <h2>Which models appear in both years?</h2>
+            <p>Pick a make and two model years from 1996 onward. Then follow the badges back to Canadian assembly records.</p>
+            <div class="row" id="modelExamples"></div>
+            <form id="modelForm" autocomplete="off">
+              <div class="row gap">
+                <button id="moreMakes" type="button">Load all makes</button>
+                <label id="makeFinder" class="grow" hidden>Filter makes locally<input id="makeQuery" type="search" placeholder="Type a make or its ID"></label>
+                <span class="sub" id="makeStatus" role="status"></span>
+              </div>
+              <div class="controls modelInputs gap">
+                <label>Make<select id="makeId" required></select></label>
+                <label>Vehicle type<select id="vehicleType"></select></label>
+                <label>Year A<input id="yearA" type="number" min="1996" max="9999" required inputmode="numeric"></label>
+                <label>Year B<input id="yearB" type="number" min="1996" max="9999" required inputmode="numeric"></label>
+                <button class="primary" id="lookup">Compare years</button>
+              </div>
+            </form>
+            <p class="sub">Presets run a comparison. NHTSA receives the make ID, years and optional vehicle type. Load all makes fetches the directory. Text filters stay here.</p>
+            <p id="modelStatus" role="status"></p>
+          </div>
+          <section class="panel gap" id="modelReport" hidden aria-labelledby="reportTitle">
+            <h2 id="reportTitle" tabindex="-1"></h2>
+            <p id="modelHeadline"></p>
+            <div id="buckets"></div>
+            <p class="sub gap">Each model ID counts once. A model can change names or be reported differently. A missing entry cannot establish when production started or ended. Listings give no sales volumes or assembly locations.</p>
+            <div class="row">
+              <label class="grow">Filter by model name or ID<input type="search" id="modelQuery" autocomplete="off" placeholder="Try Corolla"></label>
+              <button id="allModels" type="button">Show all</button>
+              <button id="exportModels" type="button">Download filtered CSV</button>
+            </div>
+            <p class="sub gap" id="modelCount" role="status"></p>
+            <div class="modelsScroll">
+              <table>
+                <thead><tr><th scope="col">Model ID</th><th scope="col" id="firstColumn"></th><th scope="col" id="lastColumn"></th></tr></thead>
+                <tbody id="modelRows"></tbody>
+              </table>
+            </div>
+            <div class="row gap">
+              <button id="copyModels">Copy comparison link</button>
+              <span id="modelCopied" role="status"></span>
+              <span id="modelSources" class="sub"></span>
+            </div>
+          </section>
+          <section class="gap panel" aria-labelledby="badgeTitle">
+            <h2 id="badgeTitle"></h2>
+            <p>These Canadian cards have the same badge. Each link opens its own assembly evidence. A museum date or factory milestone can differ from a model year.</p>
+            <div class="row" id="badgeCards"></div>
+          </section>
+        </section>
+        <div id="museumDesk">
         <div class="panel gap">
           <div class="controls">
             <label class="wide"
@@ -190,6 +244,7 @@
           ><button id="print">Print</button
           ><span id="shared" role="status"></span>
         </div>
+        </div>
       </div>
       <!-- common-use-links -->
       <section id="sources">
@@ -224,8 +279,10 @@
           <a href="./data/cars.json">Download all cards and sources</a>.
         </p>
         <p>
-          CoolCode counts aggregate visits. Searches and calculations run in
-          this browser. Following a source link opens that publisher’s site.
+          <a href="https://vpic.nhtsa.dot.gov/api/">U.S. NHTSA vPIC</a> lists manufacturer-reported vehicle models. Model IDs are compared within a single make. All types can include trucks and motorcycles. This directory cannot establish Canadian production or availability.
+        </p>
+        <p>
+          CoolCode counts aggregate visits. Showroom filters and the wheel run locally. U.S. model lookups contact NHTSA only when requested. Following a source link opens that publisher’s site.
         </p>
         <nav class="row gap" aria-label="Related tools">
           <a href="/carbench/">Car Bench</a
